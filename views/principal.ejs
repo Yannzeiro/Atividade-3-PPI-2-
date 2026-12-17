@@ -1,0 +1,75 @@
+<%- include("partials/header") %>
+
+<% const lidos = livros.filter(l => l.status === "Lido"); %>
+<% const paginasLidas = lidos.reduce((soma, l) => soma + l.paginas, 0); %>
+
+<section class="mb-6">
+  <h2 class="text-2xl font-bold mb-4">Meus Livros</h2>
+
+  <ul class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+    <li class="bg-white rounded-lg shadow p-4 text-center">
+      <small class="text-gray-500">Total de livros</small>
+      <p class="text-3xl font-bold text-indigo-700"><%= livros.length %></p>
+    </li>
+    <li class="bg-white rounded-lg shadow p-4 text-center">
+      <small class="text-gray-500">Livros concluídos</small>
+      <p class="text-3xl font-bold text-green-600"><%= lidos.length %></p>
+    </li>
+    <li class="bg-white rounded-lg shadow p-4 text-center">
+      <small class="text-gray-500">Páginas lidas</small>
+      <p class="text-3xl font-bold text-yellow-600"><%= paginasLidas %></p>
+    </li>
+  </ul>
+
+  <% if (livros.length === 0) { %>
+    <p class="bg-white rounded-lg shadow p-6 text-center text-gray-500">
+      Nenhum livro cadastrado ainda. <a class="text-indigo-600 underline" href="/livros/novo">Cadastre o primeiro!</a>
+    </p>
+  <% } else { %>
+    <table class="w-full bg-white rounded-lg shadow overflow-hidden">
+      <thead class="bg-indigo-600 text-white">
+        <tr>
+          <th class="p-3 text-left">Título</th>
+          <th class="p-3 text-left">Autor</th>
+          <th class="p-3 text-left">Páginas</th>
+          <th class="p-3 text-left">Status</th>
+          <th class="p-3 text-left">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% livros.forEach((livro, index) => { %>
+          <tr class="border-b hover:bg-gray-50">
+            <td class="p-3 font-semibold"><%= livro.titulo %></td>
+            <td class="p-3"><%= livro.autor %></td>
+            <td class="p-3"><%= livro.paginas %></td>
+            <td class="p-3">
+              <% if (livro.status === "Lido") { %>
+                <strong class="px-2 py-1 rounded text-sm bg-green-100 text-green-700">Lido</strong>
+              <% } else { %>
+                <strong class="px-2 py-1 rounded text-sm bg-yellow-100 text-yellow-700">Lendo</strong>
+              <% } %>
+            </td>
+            <td class="p-3">
+              <menu class="flex gap-2">
+                <li>
+                  <a href="/livros/status/<%= index %>" class="bg-indigo-500 hover:bg-indigo-600 text-white text-sm px-3 py-1 rounded">
+                    <%= livro.status === "Lendo" ? "Marcar como Lido" : "Marcar como Lendo" %>
+                  </a>
+                </li>
+                <li>
+                  <a href="/livros/remover/<%= index %>"
+                     onclick="return confirm('Deseja excluir este livro da sua estante?')"
+                     class="bg-red-500 hover:bg-red-600 text-white text-sm px-3 py-1 rounded">
+                    Remover
+                  </a>
+                </li>
+              </menu>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</section>
+
+<%- include("partials/footer") %>
